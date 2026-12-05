@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MessageCircle, MapPin } from "lucide-react";
 import { PulseLogo } from "@/components/pulse-logo";
 import { WhatsAppLink } from "@/components/whatsapp-link";
+import { NieveAcumulada } from "@/components/nieve-acumulada";
 
 // Lucide-react 1.x no exporta Instagram/Facebook. SVGs inline para evitar
 // cambiar la dependencia.
@@ -40,7 +41,12 @@ export function SiteFooter() {
   return (
     <footer>
       {/* CTA superior — banda azul SAI invitando a contactar */}
-      <div className="bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 text-white">
+      <div className="relative bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 text-white">
+        {/* Temporada navideña: nieve con carámbanos en el borde de arriba. */}
+        <NieveAcumulada
+          variante="techo"
+          className="absolute inset-x-0 top-0 h-5 md:h-7"
+        />
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 sm:flex-row sm:justify-between sm:py-10">
           <div className="text-center sm:text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-200">

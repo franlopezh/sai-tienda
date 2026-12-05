@@ -7,6 +7,8 @@ import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { SearchInput } from "@/components/search-input";
 import { PulseLogo } from "@/components/pulse-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { NieveToggle } from "@/components/nieve-toggle";
+import { GuirnaldaNavidad } from "@/components/guirnalda-navidad";
 import { cn } from "@/lib/utils";
 
 type Categoria = {
@@ -164,6 +166,9 @@ export function SiteHeaderClient({ categorias, overlay = false }: Props) {
         >
           {buscarOpen ? <X className="h-5 w-5" /> : <Search className="h-5 w-5" />}
         </button>
+        {/* Copo de la nieve: solo en temporada y en md+ (en el celular va
+            dentro del menú, el header no tiene más espacio). */}
+        <NieveToggle className="navidad:md:inline-flex" />
         <ThemeToggle />
       </div>
 
@@ -225,9 +230,21 @@ export function SiteHeaderClient({ categorias, overlay = false }: Props) {
             >
               Todos
             </Link>
+            <NieveToggle
+              fila
+              className={cn(
+                "md:hidden",
+                isFloatingOverHero
+                  ? "text-white/90 hover:bg-white/10 hover:text-white"
+                  : "text-foreground hover:bg-muted"
+              )}
+            />
           </nav>
         </div>
       )}
+
+      {/* Temporada navideña: foquitos colgando bajo el header. */}
+      <GuirnaldaNavidad className="absolute inset-x-0 top-full" />
     </header>
   );
 }

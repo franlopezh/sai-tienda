@@ -7,6 +7,7 @@ import {
   getPrecioPublico,
   type PlanCredito,
 } from "@/lib/credito";
+import { PROMO_SIN_ENGANCHE } from "@/lib/promo";
 import { cn } from "@/lib/utils";
 import type { Producto } from "@/lib/types";
 
@@ -22,9 +23,9 @@ function getBadge(
   if (p.agotado) {
     return { label: "Agotado", tone: "bg-zinc-700/90 text-white" };
   }
-  // Promo temporal de 0% de enganche (lib/promo.ts). Rojo como el flyer.
+  // Promo temporal de enganche $0 (lib/promo.ts). Rojo como el flyer.
   if (plan?.sinEnganche) {
-    return { label: "0% enganche", tone: "bg-red-600 text-white" };
+    return { label: PROMO_SIN_ENGANCHE.badge, tone: "bg-red-600 text-white" };
   }
   const ahora = Date.now();
   const creado = p.created_at ? Date.parse(p.created_at) : 0;
@@ -60,7 +61,7 @@ export function ProductCard({
   return (
     <Link href={`/producto/${producto.slug}`} className="group block h-full">
       <Card
-        className="flex h-full flex-col overflow-hidden rounded-2xl border-border/40 bg-white p-0 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300/60 hover:shadow-xl active:translate-y-0 active:scale-[0.99] active:duration-100 dark:bg-card dark:hover:border-blue-700/60 animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both"
+        className="flex h-full flex-col overflow-hidden rounded-2xl border-border/40 bg-white p-0 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300/60 hover:shadow-xl active:translate-y-0 active:scale-[0.99] active:duration-100 dark:bg-card dark:hover:border-blue-700/60 navidad:ring-plata/80 navidad:hover:ring-2 navidad:hover:ring-plata navidad:hover:shadow-sky-300/30 dark:navidad:ring-plata/30 dark:navidad:hover:ring-plata/80 dark:navidad:hover:shadow-sky-400/20 animate-in fade-in-0 slide-in-from-bottom-3 fill-mode-both"
         style={{ animationDuration: "500ms", animationDelay }}
       >
         {/* Imagen flotante aspect-square */}

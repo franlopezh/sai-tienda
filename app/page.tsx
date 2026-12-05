@@ -28,6 +28,10 @@ import {
 // También es lo que prende y apaga sola la promo de lib/promo.ts.
 export const revalidate = 300;
 
+function mayuscula(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 const ICONO_FALLBACK: Record<string, string> = {
   motocicletas: "🏍️",
   celulares: "📱",
@@ -52,8 +56,8 @@ export default async function Home() {
     getProductosDestacados(8),
   ]);
 
-  // Promo 0% de enganche (lib/promo.ts): el banner con flyer + video sale
-  // desde el anuncio; los planes sin enganche solo mientras está activa.
+  // Promo de enganche $0 (lib/promo.ts): el banner con el flyer sale desde el
+  // anuncio; los planes sin enganche solo mientras está activa.
   const fasePromo = getFasePromo();
   const mostrarPromo = fasePromo === "anuncio" || fasePromo === "activa";
   const promoActiva = fasePromo === "activa";
@@ -74,7 +78,7 @@ export default async function Home() {
     ];
     return {
       eyebrow: p.marca?.toUpperCase() ?? "DESTACADO",
-      badge: sinEnganche ? "0% de enganche" : undefined,
+      badge: sinEnganche ? PROMO_SIN_ENGANCHE.badge : undefined,
       title: p.nombre,
       subtitle:
         desde > 0
@@ -105,17 +109,21 @@ export default async function Home() {
   };
 
   // Slide de la promo, primero en el carrusel mientras dure.
+  const promo = PROMO_SIN_ENGANCHE;
   const slidePromo: HeroSlide = {
-    eyebrow: "EL GRAN FIN · 4 AL 7 DE NOV",
-    badge: "0% de enganche",
+    eyebrow: `${promo.nombre} · ${promo.fechasCortas}`.toUpperCase(),
+    badge: promo.badge,
+    // Corto a propósito: a 3 renglones el botón se encima con los puntos del
+    // carrusel. El "$0 de enganche" ya va en la etiqueta roja.
     title: "Toda la tienda sin enganche",
     subtitle: promoActiva
-      ? "Solo del 4 al 7 de noviembre. Financias el 100% y pagas en semanas."
-      : "Del 4 al 7 de noviembre. ¡Espéralo pronto!",
+      ? `Solo ${promo.fechas}. Financias el 100% y pagas en semanas.`
+      : `${mayuscula(promo.fechas)}. ¡Espéralo pronto!`,
     ctaPrimary: { label: "Ver artículos sin enganche", href: "/sin-enganche" },
     ctaSecondary: { label: "Ver catálogo", href: "/productos" },
-    image: PROMO_SIN_ENGANCHE.flyer,
-    imageAlt: `Flyer ${PROMO_SIN_ENGANCHE.nombre}: 0% de enganche`,
+    image: promo.flyer,
+    imageAlt: `Flyer ${promo.nombre}: ${promo.beneficio} ${promo.fechas}`,
+    imageAspect: promo.flyerAspecto < 0.8 ? "vertical" : "cuadrada",
     bgGradient: "from-blue-950 via-blue-800 to-blue-900",
   };
 
@@ -198,7 +206,7 @@ export default async function Home() {
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {categorias.map((c) => (
               <Link key={c.id} href={`/categoria/${c.slug}`} className="block h-full">
-                <Card className="flex h-full flex-col overflow-hidden transition hover:shadow-md hover:border-border">
+                <Card className="flex h-full flex-col overflow-hidden transition hover:shadow-md hover:border-border navidad:ring-plata/70 navidad:hover:ring-2 navidad:hover:ring-plata navidad:hover:shadow-sky-300/30">
                   {/* bg-white tambien en dark: las fotos traen fondo blanco
                       horneado, y sobre un card oscuro se marcarian como un
                       recuadro. Mismo patron que product-card.tsx. */}

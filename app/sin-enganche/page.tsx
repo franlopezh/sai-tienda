@@ -13,7 +13,7 @@ import { getFasePromo, PROMO_SIN_ENGANCHE } from "@/lib/promo";
 export const revalidate = 300;
 
 export const metadata = {
-  title: "0% de enganche — Market SAI",
+  title: `${PROMO_SIN_ENGANCHE.nombre}: ${PROMO_SIN_ENGANCHE.beneficio} — Market SAI`,
   description: `Promoción ${PROMO_SIN_ENGANCHE.nombre}: ${PROMO_SIN_ENGANCHE.descripcionArticulos} sin enganche, ${PROMO_SIN_ENGANCHE.fechas}. Aplican restricciones.`,
 };
 
@@ -48,7 +48,7 @@ export default async function SinEnganchePage() {
       <SiteHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12">
         <nav className="text-sm text-muted-foreground">
-          <Link href="/">Inicio</Link> › <span>0% de enganche</span>
+          <Link href="/">Inicio</Link> › <span>{p.nombre}</span>
         </nav>
 
         {!vigente ? (
@@ -56,28 +56,33 @@ export default async function SinEnganchePage() {
             className="mt-8"
             icon={CalendarX2}
             title="Esta promoción ya terminó"
-            description={`La promoción ${p.nombre} de 0% de enganche fue ${p.fechas}. Sigue financiando con SAI: aprobación en 24 horas y pagos semanales.`}
+            description={`La promoción ${p.nombre} de ${p.beneficio} fue ${p.fechas}. Sigue financiando con SAI: aprobación en 24 horas y pagos semanales.`}
             primaryAction={{ label: "Ver todos los productos", href: "/productos" }}
             secondaryAction={{ label: "Volver al inicio", href: "/" }}
           />
         ) : (
           <>
-            <header className="mt-4 rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-blue-900 p-6 text-white md:p-8">
+            <header className="mt-4 rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-blue-900 p-6 text-white navidad:ring-2 navidad:ring-plata/60 md:p-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">
                 {fase === "activa"
-                  ? "¡Ya comenzó! · Termina el 7 de noviembre"
+                  ? `¡Ya comenzó! · ${p.termina}`
                   : `Muy pronto · ${p.fechas}`}
               </p>
               <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
                 {p.nombre}:{" "}
-                <span className="text-red-400">0% de enganche</span>
+                <span className="text-red-400 navidad:texto-escarcha">{p.beneficio}</span>
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-blue-100 md:text-base">
                 {fase === "activa"
                   ? `Solo ${p.fechas}, ${p.descripcionArticulos} se van sin enganche: financias el 100% y pagas en semanas.`
                   : `${p.fechas.charAt(0).toUpperCase()}${p.fechas.slice(1)}, ${p.descripcionArticulos} se van sin enganche. Encuentra todo lo que necesitas.`}
               </p>
-              <p className="mt-4 flex max-w-2xl gap-2 rounded-lg bg-white/10 px-3 py-2.5 text-xs leading-relaxed text-blue-100 ring-1 ring-white/15">
+              {/* id="bases": el flyer dice "consulta las bases en nuestro
+                  sitio web"; el banner del inicio enlaza aquí. */}
+              <p
+                id="bases"
+                className="mt-4 flex max-w-2xl scroll-mt-24 gap-2 rounded-lg bg-white/10 px-3 py-2.5 text-xs leading-relaxed text-blue-100 ring-1 ring-white/15"
+              >
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>
                   <strong>{p.disclaimerTitulo}:</strong> {p.disclaimer}

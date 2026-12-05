@@ -250,7 +250,7 @@ export function LeadModal({
                   {formatMXN(planSeleccionado.pagoSemanal)} / semana
                   {planSeleccionado.sinEnganche && (
                     <span className="font-semibold text-red-600 dark:text-red-400">
-                      {" "}· 0% de enganche
+                      {" "}· {PROMO_SIN_ENGANCHE.beneficio}
                     </span>
                   )}
                 </p>

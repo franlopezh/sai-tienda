@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { NieveAcumulada } from "@/components/nieve-acumulada";
 import { cn } from "@/lib/utils";
 
 export type HeroSlide = {
@@ -16,6 +17,8 @@ export type HeroSlide = {
   ctaSecondary?: { label: string; href: string };
   image?: string;
   imageAlt?: string;
+  /** "vertical" para flyers 9:16: marco alto en vez del cuadrado. */
+  imageAspect?: "cuadrada" | "vertical";
   // Gradiente del fondo. Se mantiene SAI blue por default pero permite variantes por slide.
   bgGradient?: string;
 };
@@ -70,11 +73,16 @@ export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
             >
               <div
                 className={cn(
-                  "h-full w-full bg-gradient-to-br text-white",
+                  "relative h-full w-full bg-gradient-to-br text-white",
                   slide.bgGradient ?? "from-blue-900 via-blue-700 to-blue-500"
                 )}
               >
-                <div className="mx-auto grid h-full max-w-6xl gap-2 px-6 sm:px-10 md:grid-cols-2 md:items-center md:gap-6 md:px-12 lg:px-16">
+                {/* Temporada navideña: aurora fría sobre el azul. */}
+                <div
+                  aria-hidden
+                  className="aurora-navidad pointer-events-none absolute inset-0 hidden navidad:block"
+                />
+                <div className="relative mx-auto grid h-full max-w-6xl gap-2 px-6 sm:px-10 md:grid-cols-2 md:items-center md:gap-6 md:px-12 lg:px-16">
                   {/* En mobile: imagen va primero (arriba), texto después.
                       En md+: texto a la izq, imagen a la der (orden natural). */}
                   <div className="order-2 pb-56 text-center md:order-1 md:pt-32 md:pb-64 md:text-left">
@@ -125,14 +133,27 @@ export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
                           del carrusel en vez de una imagen pegada al degradado.
                           De paso uniforma el tamaño — el cuadrado fijo + contain
                           da la misma presencia a fotos de cualquier proporción. */}
-                      <div className="flex aspect-square h-64 items-center justify-center overflow-hidden rounded-3xl bg-white p-2 shadow-2xl ring-1 ring-black/5 md:h-[19rem] md:p-2.5 lg:h-[26rem] xl:h-[30rem]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={slide.image}
-                          alt={slide.imageAlt ?? slide.title}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
+                      {slide.imageAspect === "vertical" ? (
+                        // Flyer: misma altura que el marco cuadrado, sin
+                        // relleno blanco (el flyer ya trae su fondo).
+                        <div className="aspect-[9/16] h-64 overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/20 navidad:ring-2 navidad:ring-plata/70 md:h-[19rem] lg:h-[26rem] xl:h-[30rem]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={slide.image}
+                            alt={slide.imageAlt ?? slide.title}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div className="flex aspect-square h-64 items-center justify-center overflow-hidden rounded-3xl bg-white p-2 shadow-2xl ring-1 ring-black/5 navidad:ring-2 navidad:ring-plata/70 md:h-[19rem] md:p-2.5 lg:h-[26rem] xl:h-[30rem]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={slide.image}
+                            alt={slide.imageAlt ?? slide.title}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -210,6 +231,12 @@ export function HeroCarousel({ slides, intervalMs = 6000 }: Props) {
             ))}
           </div>
         )}
+
+        {/* Temporada navideña: nieve acumulada al pie del carrusel. */}
+        <NieveAcumulada
+          variante="suelo"
+          className="absolute inset-x-0 -bottom-px z-[5] h-8 md:h-12"
+        />
       </div>
     </section>
   );

@@ -7,6 +7,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { LavaBackground } from "@/components/lava-background";
 import { PromoVideoIntro } from "@/components/promo-video-intro";
+import { BienvenidaIntro } from "@/components/bienvenida-intro";
+import { EfectosNavidad } from "@/components/efectos-navidad";
+import { PROMO_SIN_ENGANCHE } from "@/lib/promo";
+import { scriptTemporada } from "@/lib/temporada";
 
 const sans = DM_Sans({
   variable: "--font-geist-sans",
@@ -52,6 +56,12 @@ export default function RootLayout({
       className={`${sans.variable} ${logoFont.variable} ${heading.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Marca la temporada navideña en <html> antes de pintar (por fecha,
+            con el reloj del navegador). Ver lib/temporada.ts. */}
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: scriptTemporada() }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -64,7 +74,10 @@ export default function RootLayout({
           <LavaBackground />
           {children}
           <WhatsAppFab />
-          <PromoVideoIntro />
+          <EfectosNavidad />
+          {/* Bienvenida: saludo navideño en temporada + flyer de la promo. Si
+              la promo trae video, va su intro de video (sin el saludo). */}
+          {PROMO_SIN_ENGANCHE.video ? <PromoVideoIntro /> : <BienvenidaIntro />}
         </ThemeProvider>
       </body>
     </html>

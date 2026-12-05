@@ -16,7 +16,7 @@ import {
   getCategoriaById,
 } from "@/lib/queries";
 import { calcularPlanDefault, getPrecioPublico } from "@/lib/credito";
-import { promoSinEngancheActiva } from "@/lib/promo";
+import { PROMO_SIN_ENGANCHE, promoSinEngancheActiva } from "@/lib/promo";
 import { ProductCard } from "@/components/product-card";
 import { etiquetaColor, swatchFondo } from "@/lib/colores";
 
@@ -344,8 +344,8 @@ export default async function ProductoPage({ params }: { params: Params }) {
                 </span>
               )}
               {planDefault?.sinEnganche && (
-                <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
-                  0% eng.
+                <span className="whitespace-nowrap rounded-full bg-red-600 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white">
+                  {PROMO_SIN_ENGANCHE.badgeCorto}
                 </span>
               )}
             </div>

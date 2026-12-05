@@ -52,6 +52,14 @@ components/
   scroll-to-top.tsx             Cliente que fuerza scroll al top en cada navegación
   whatsapp-fab.tsx              Botón flotante WhatsApp esquina inferior derecha
   testimonios.tsx               3 cards placeholder Unsplash
+  efectos-navidad.tsx           Canvas de nieve con viento + destellos de hielo en el cursor (temporada)
+  guirnalda-navidad.tsx         Foquitos bajo el header (temporada)
+  nieve-acumulada.tsx           Nieve al pie del carrusel y en el borde del footer (temporada)
+  nieve-toggle.tsx              Copo del header / fila del menú móvil para prender/apagar la nieve
+  bienvenida-intro.tsx          Bienvenida al abrir la tienda: en temporada saludo navideño con ventisca, luego flyer si hay promo
+  promo-video-intro.tsx         Bienvenida con video (si la promo trae video)
+  promo-sin-enganche.tsx        Banner de la promo en el inicio (flyer + video opcional)
+  flyer-ventisca.tsx            Flyer del banner; en temporada entra con ventisca + "Market SAI te desea ¡Feliz Navidad!"
   theme-toggle.tsx              Sun/Moon switch en header
   product-card-skeleton.tsx     Skeleton para loading states
   ui/                           Shadcn components (button, card, dialog, input, select, etc.)
@@ -61,7 +69,11 @@ lib/
   queries.ts                    Todas las queries: getCategorias, getProductosPorCategoria, buscarProductos, etc.
   types.ts                      Producto, Categoria
   format.ts                     formatMXN, buildWhatsAppLink
-  promo.ts                      Promo temporal por fechas (0% enganche 4–7 nov 2026); se prende/apaga sola
+  promo.ts                      Promo de enganche $0 por fechas (hoy: Preventa Navideña 14–19 dic 2026); se prende/apaga sola
+  temporada.ts                  Temporada navideña (1 dic – 6 ene): marca <html data-temporada="navidad"> por fecha
+  reloj.ts                      ahoraReal() + fecha simulada en dev (NEXT_PUBLIC_PROMO_FECHA_SIMULADA)
+  ventisca.ts                   Canvas de la ventisca (ritmo compartido saludo → ráfaga → calma)
+  nieve.ts                      Interruptor de la nieve (localStorage; apagada por defecto con "reducir movimiento")
   utils.ts                      cn (Tailwind class merger)
 ```
 
@@ -119,6 +131,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key Supabase>
 
 - **Cambio de fuente del sitio**: editar `app/layout.tsx` cambiando el import de `next/font/google`. Reiniciar dev server (HMR no actualiza fonts).
 - **Cambio de paleta**: `app/globals.css` `--primary` (oklch). Default azul `oklch(0.488 0.243 264.376)` (~blue-700).
+- **Temporada navideña**: fechas en `lib/temporada.ts`; estilos con la variante `navidad:` y el bloque "Temporada navideña" de `app/globals.css` (fondo azul con manchas neón, aurora en el carrusel, focos de cristal `.foco`, contorno plata en cards, `texto-escarcha`). El owner pidió que **predomine el azul de la marca** con detalles fríos/plata (el verde pino se probó y se descartó). Para la próxima temporada basta con cambiar las fechas.
 - **Nueva categoría sin productos**: agregar URL placeholder en `PREVIEW_FALLBACK` en `app/page.tsx`.
 - **Nuevo producto**: insertar en BD con `slug`, `imagen_url`, `categoria_id`, `activo=true`. El catálogo lo levanta automático.
 

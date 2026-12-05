@@ -64,8 +64,9 @@ export function SimuladorCredito({
         {sinEnganche && (
           <div className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 dark:border-red-500/40 dark:bg-red-950/40">
             <p className="text-sm font-semibold text-red-700 dark:text-red-300">
-              🎉 Promoción {PROMO_SIN_ENGANCHE.nombre}: llévatelo con 0% de
-              enganche, {PROMO_SIN_ENGANCHE.fechas}.
+              {PROMO_SIN_ENGANCHE.emoji} Promoción {PROMO_SIN_ENGANCHE.nombre}:
+              llévatelo con {PROMO_SIN_ENGANCHE.beneficio},{" "}
+              {PROMO_SIN_ENGANCHE.fechas}.
             </p>
             <p className="mt-1 text-[11px] leading-relaxed text-red-900/80 dark:text-red-200/80">
               <strong>{PROMO_SIN_ENGANCHE.disclaimerTitulo}:</strong>{" "}
