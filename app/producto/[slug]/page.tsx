@@ -16,7 +16,11 @@ import {
   getCategoriaById,
 } from "@/lib/queries";
 import { calcularPlanDefault, getPrecioPublico } from "@/lib/credito";
-import { PROMO_SIN_ENGANCHE, promoSinEngancheActiva } from "@/lib/promo";
+import {
+  PROMO_SIN_ENGANCHE,
+  productoEnPromo,
+  promoSinEngancheActiva,
+} from "@/lib/promo";
 import { ProductCard } from "@/components/product-card";
 import { etiquetaColor, swatchFondo } from "@/lib/colores";
 
@@ -65,7 +69,8 @@ export default async function ProductoPage({ params }: { params: Params }) {
       ? [producto.imagen_url]
       : [];
 
-  const promoActiva = promoSinEngancheActiva();
+  // Si la promo de enganche $0 aplica a ESTE producto (las motos no entran).
+  const promoActiva = promoSinEngancheActiva() && productoEnPromo(producto);
   const precioPublico = getPrecioPublico(producto);
   const planDefault = calcularPlanDefault(precioPublico, promoActiva);
   const pagoSemanal = planDefault?.pagoSemanal ?? 0;

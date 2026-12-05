@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState } from "@/components/empty-state";
 import { getCategorias, getTodosLosProductos } from "@/lib/queries";
-import { getPrecioPublico, participaEnPromoSinEnganche } from "@/lib/credito";
+import { participaEnPromoSinEnganche } from "@/lib/credito";
 import { getFasePromo, PROMO_SIN_ENGANCHE } from "@/lib/promo";
 
 // Igual que la home: ISR de 5 min para que la página cambie sola de
@@ -31,7 +31,7 @@ export default async function SinEnganchePage() {
     (prod) =>
       prod.activo &&
       !prod.agotado &&
-      participaEnPromoSinEnganche(getPrecioPublico(prod))
+      participaEnPromoSinEnganche(prod)
   );
 
   const grupos = categorias

@@ -1,6 +1,6 @@
 // Promoción temporal de enganche $0: "Preventa Navideña" (diciembre 2026).
 //
-// Del 14 al 19 de diciembre TODOS los artículos de la tienda se venden sin
+// Del 14 al 19 de diciembre toda la tienda, menos las motos, se vende sin
 // enganche: el cliente financia el 100% del total en sus pagos. Desde que se
 // publica y hasta el 13 la tienda la anuncia ("Muy pronto"); fuera de esas
 // fechas todo vuelve solo al 10% de enganche — no hace falta deploy.
@@ -22,13 +22,25 @@ export const PROMO_SIN_ENGANCHE = {
   fin: new Date("2026-12-20T00:00:00-06:00"),
   // Segmentos de precio de lib/credito.ts que entran (hoy: todos).
   segmentos: ["pequenos", "medianos", "grandes"] as Segmento[],
+  // Lo que no entra, aunque su precio sí: por ahora las motos (decisión del
+  // owner, 5 dic 2026). Los dos scooters y el patín eléctrico viven en la
+  // categoría Motocicletas pero sí entran: no son motos y el flyer anuncia
+  // "patines eléctricos". Para meter las motos, vaciar `categorias`.
+  excluidos: {
+    categorias: ["1cb5fd89-d1a2-4c2f-832d-83c26678cb6f"] as string[], // Motocicletas
+    salvo: [
+      "b50b4fe3-b612-44ee-bb38-11da98b915fc", // Electric Scooter (RIDERS N3)
+      "77d6391f-08f5-41a4-b406-25cdec893312", // Scooter eléctrico IX3
+      "f626db68-3910-4756-992d-8013347d48c4", // Patín eléctrico (WINMEX C8)
+    ] as string[],
+  },
   // Cómo se nombra el beneficio en los textos (igual que el flyer).
   beneficio: "$0 de enganche",
   // Etiqueta en tarjetas y carrusel, y su versión mínima (barra fija del celular).
   badge: "$0 de enganche",
   badgeCorto: "$0 eng.",
   emoji: "🎄",
-  descripcionArticulos: "todos los artículos de la tienda",
+  descripcionArticulos: "todos los artículos de la tienda (excepto motos)",
   fechas: "del 14 al 19 de diciembre",
   fechasCortas: "14 al 19 de dic",
   termina: "Termina el 19 de diciembre",
@@ -56,6 +68,18 @@ export function getFasePromo(ahora: Date = ahoraReal()): FasePromo {
   if (t < PROMO_SIN_ENGANCHE.inicio.getTime()) return "anuncio";
   if (t < PROMO_SIN_ENGANCHE.fin.getTime()) return "activa";
   return "terminada";
+}
+
+/** Si el producto entra en la promo por lo que es (ver `excluidos`), sin ver
+ * fechas ni precio. */
+export function productoEnPromo(producto: {
+  id: string;
+  categoria_id: string;
+}): boolean {
+  const { categorias, salvo } = PROMO_SIN_ENGANCHE.excluidos;
+  return (
+    !categorias.includes(producto.categoria_id) || salvo.includes(producto.id)
+  );
 }
 
 /** True mientras corre la promo (14–19 dic). Las páginas lo calculan en el

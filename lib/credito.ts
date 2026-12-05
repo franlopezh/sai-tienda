@@ -11,7 +11,11 @@
 //   Durante la promo "sin enganche" (lib/promo.ts) los segmentos participantes
 //   llevan enganche 0 y total_a_financiar = total.
 
-import { PROMO_SIN_ENGANCHE, promoSinEngancheActiva } from "./promo";
+import {
+  PROMO_SIN_ENGANCHE,
+  productoEnPromo,
+  promoSinEngancheActiva,
+} from "./promo";
 
 export type Segmento = "pequenos" | "medianos" | "grandes";
 
@@ -170,9 +174,18 @@ export function calcularPlanDefault(
   return calcularPlan(precio, getPlazoDefault(precio), promoActiva);
 }
 
-/** True si este precio entra en la promo de 0% de enganche (esté o no activa). */
-export function participaEnPromoSinEnganche(precio: number): boolean {
+/** True si el producto entra en la promo de 0% de enganche (esté o no
+ * activa): por su precio y por lo que es (las motos no entran). */
+export function participaEnPromoSinEnganche(producto: {
+  id: string;
+  categoria_id: string;
+  precio_contado: number;
+  precio_credito: number;
+}): boolean {
+  const precio = getPrecioPublico(producto);
   return (
-    precio > 0 && PROMO_SIN_ENGANCHE.segmentos.includes(getSegmento(precio))
+    precio > 0 &&
+    PROMO_SIN_ENGANCHE.segmentos.includes(getSegmento(precio)) &&
+    productoEnPromo(producto)
   );
 }

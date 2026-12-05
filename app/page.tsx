@@ -13,7 +13,7 @@ import {
 } from "@/lib/queries";
 import { calcularPlanDefault, getPrecioPublico } from "@/lib/credito";
 import { formatMXN } from "@/lib/format";
-import { getFasePromo, PROMO_SIN_ENGANCHE } from "@/lib/promo";
+import { getFasePromo, productoEnPromo, PROMO_SIN_ENGANCHE } from "@/lib/promo";
 import { cn } from "@/lib/utils";
 import {
   ShieldCheck,
@@ -65,7 +65,10 @@ export default async function Home() {
   // Slides del hero: los productos que el admin marcó como destacados
   // (`productos.destacado`). Con fallback interno si no hay ninguno marcado.
   const slidesProductos: HeroSlide[] = carrusel.map((p, idx) => {
-    const plan = calcularPlanDefault(getPrecioPublico(p), promoActiva);
+    const plan = calcularPlanDefault(
+      getPrecioPublico(p),
+      promoActiva && productoEnPromo(p)
+    );
     const desde = plan?.pagoDiario ?? p.pago_diario ?? 0;
     const sinEnganche = plan?.sinEnganche === true;
     // Gradientes más oscuros para integrar mejor con bg-background (dark)
@@ -114,11 +117,12 @@ export default async function Home() {
     eyebrow: `${promo.nombre} · ${promo.fechasCortas}`.toUpperCase(),
     badge: promo.badge,
     // Corto a propósito: a 3 renglones el botón se encima con los puntos del
-    // carrusel. El "$0 de enganche" ya va en la etiqueta roja.
-    title: "Toda la tienda sin enganche",
+    // carrusel. El "$0 de enganche" ya va en la etiqueta roja. No dice "toda
+    // la tienda": las motos no entran (lib/promo.ts).
+    title: "Llévatelo sin enganche",
     subtitle: promoActiva
-      ? `Solo ${promo.fechas}. Financias el 100% y pagas en semanas.`
-      : `${mayuscula(promo.fechas)}. ¡Espéralo pronto!`,
+      ? `Solo ${promo.fechas}, en toda la tienda excepto motos. Financias el 100% y pagas en semanas.`
+      : `${mayuscula(promo.fechas)}, en toda la tienda excepto motos. ¡Espéralo pronto!`,
     ctaPrimary: { label: "Ver artículos sin enganche", href: "/sin-enganche" },
     ctaSecondary: { label: "Ver catálogo", href: "/productos" },
     image: promo.flyer,

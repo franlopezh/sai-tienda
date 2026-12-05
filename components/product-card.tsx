@@ -7,7 +7,11 @@ import {
   getPrecioPublico,
   type PlanCredito,
 } from "@/lib/credito";
-import { PROMO_SIN_ENGANCHE } from "@/lib/promo";
+import {
+  PROMO_SIN_ENGANCHE,
+  productoEnPromo,
+  promoSinEngancheActiva,
+} from "@/lib/promo";
 import { cn } from "@/lib/utils";
 import type { Producto } from "@/lib/types";
 
@@ -51,7 +55,14 @@ export function ProductCard({
   const animationDelay = `${Math.min(index, 11) * 50}ms`;
 
   const precio = getPrecioPublico(producto);
-  const plan = precio > 0 ? calcularPlanDefault(precio) : null;
+  // Las motos no entran en la promo de enganche $0 (lib/promo.ts).
+  const plan =
+    precio > 0
+      ? calcularPlanDefault(
+          precio,
+          promoSinEngancheActiva() && productoEnPromo(producto)
+        )
+      : null;
   const badge = getBadge(producto, plan);
   const pagoDiario = plan?.pagoDiario ?? producto.pago_diario ?? 0;
   const pagoSemanal = plan?.pagoSemanal ?? producto.pago_semanal ?? 0;

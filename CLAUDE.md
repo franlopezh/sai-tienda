@@ -69,7 +69,7 @@ lib/
   queries.ts                    Todas las queries: getCategorias, getProductosPorCategoria, buscarProductos, etc.
   types.ts                      Producto, Categoria
   format.ts                     formatMXN, buildWhatsAppLink
-  promo.ts                      Promo de enganche $0 por fechas (hoy: Preventa Navideña 14–19 dic 2026); se prende/apaga sola
+  promo.ts                      Promo de enganche $0 por fechas (hoy: Preventa Navideña 14–19 dic 2026, sin motos: `excluidos`); se prende/apaga sola
   temporada.ts                  Temporada navideña (1 dic – 6 ene): marca <html data-temporada="navidad"> por fecha
   reloj.ts                      ahoraReal() + fecha simulada en dev (NEXT_PUBLIC_PROMO_FECHA_SIMULADA)
   ventisca.ts                   Canvas de la ventisca (ritmo compartido saludo → ráfaga → calma)

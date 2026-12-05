@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getProductoBySlug } from "@/lib/queries";
 import { calcularPlanDefault, getPrecioPublico } from "@/lib/credito";
+import { productoEnPromo, promoSinEngancheActiva } from "@/lib/promo";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -16,7 +17,10 @@ export default async function OpenGraphImage({
   const nombre = producto?.nombre ?? "Market SAI";
   const marca = producto?.marca?.trim() ?? "";
   const planDefault = producto
-    ? calcularPlanDefault(getPrecioPublico(producto))
+    ? calcularPlanDefault(
+        getPrecioPublico(producto),
+        promoSinEngancheActiva() && productoEnPromo(producto)
+      )
     : null;
   const pagoSemanal = planDefault?.pagoSemanal ?? producto?.pago_semanal ?? 0;
   const pagoDiario = planDefault?.pagoDiario ?? producto?.pago_diario ?? 0;
